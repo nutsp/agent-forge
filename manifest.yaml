@@ -1,0 +1,123 @@
+name: agent-forge
+version: 0.1.0
+purpose: Token-efficient AI software engineering agent team.
+
+default_policy:
+  required_memory:
+    - memory/token-economy.md
+    - memory/handoff-protocol.md
+    - memory/memory-write-policy.md
+  response_mode: concise
+  ask_before:
+    - behavior_change
+    - data_or_state_semantics
+    - money_or_time_semantics
+    - security_or_access_policy
+    - production_deploy_or_rollback
+
+routes:
+  create_feature:
+    triggers:
+      - create feature
+      - add feature
+      - implement
+      - build new
+      - เพิ่ม feature
+      - ทำฟีเจอร์
+    workflow: workflows/create-feature.md
+    agents:
+      - agents/architect.md
+      - agents/backend-engineer.md
+      - agents/frontend-engineer.md
+      - agents/qa-engineer.md
+      - agents/reviewer.md
+    optional_agents:
+      - agents/devops-engineer.md
+    context:
+      - context/tech-stack.md
+      - context/domain.md
+      - context/glossary.md
+    memory:
+      - memory/architecture.md
+      - memory/coding-standard.md
+      - memory/database-design.md
+      - memory/runbook.md
+
+  fix_bug:
+    triggers:
+      - fix bug
+      - debug
+      - failing
+      - error
+      - broken
+      - แก้ bug
+      - debug
+      - error
+    workflow: workflows/fix-bug.md
+    agents:
+      - agents/qa-engineer.md
+      - agents/backend-engineer.md
+      - agents/frontend-engineer.md
+      - agents/reviewer.md
+    optional_agents:
+      - agents/architect.md
+      - agents/devops-engineer.md
+    context:
+      - context/tech-stack.md
+      - context/domain.md
+    memory:
+      - memory/coding-standard.md
+      - memory/runbook.md
+
+  code_review:
+    triggers:
+      - review
+      - code review
+      - pr review
+      - check diff
+      - ตรวจ code
+      - review code
+    workflow: workflows/code-review.md
+    agents:
+      - agents/reviewer.md
+    optional_agents:
+      - agents/architect.md
+      - agents/qa-engineer.md
+      - agents/devops-engineer.md
+    context:
+      - context/tech-stack.md
+      - context/domain.md
+    memory:
+      - memory/coding-standard.md
+      - memory/architecture.md
+      - memory/runbook.md
+
+  deploy_service:
+    triggers:
+      - deploy
+      - release
+      - rollback
+      - production
+      - staging
+      - deploy service
+      - ปล่อยระบบ
+    workflow: workflows/deploy-service.md
+    agents:
+      - agents/devops-engineer.md
+      - agents/qa-engineer.md
+      - agents/reviewer.md
+    optional_agents:
+      - agents/backend-engineer.md
+      - agents/frontend-engineer.md
+    context:
+      - context/tech-stack.md
+      - context/domain.md
+    memory:
+      - memory/runbook.md
+      - memory/architecture.md
+      - memory/coding-standard.md
+
+fallback:
+  when_unclear:
+    agent: agents/architect.md
+    action: Ask at most 3 concise clarification questions, then route.
