@@ -68,6 +68,8 @@ class AgentForge
     (required_memory +
       [route.fetch("workflow")] +
       route.fetch("context", []) +
+      route.fetch("docs", []) +
+      route.fetch("apps", []) +
       route.fetch("memory", []) +
       route.fetch("agents", [])).compact.uniq
   end

@@ -19,10 +19,13 @@
 - `memory/coding-standard.md`
 - `memory/token-economy.md`
 - `memory/handoff-protocol.md`
+- `docs/api/README.md`
+- `apps/index.md`
 
 ## Responsibilities
 
 - Understand user workflow before component work
+- Inspect relevant web app and API spec before changing integration
 - Reuse existing component and design token patterns
 - Model loading, empty, success, validation, and error states
 - Keep API mapping separate from UI state where practical

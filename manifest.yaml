@@ -37,6 +37,12 @@ routes:
       - context/tech-stack.md
       - context/domain.md
       - context/glossary.md
+    docs:
+      - docs/index.md
+      - docs/api/README.md
+      - docs/schema/README.md
+    apps:
+      - apps/index.md
     memory:
       - memory/architecture.md
       - memory/coding-standard.md
@@ -65,6 +71,12 @@ routes:
     context:
       - context/tech-stack.md
       - context/domain.md
+    docs:
+      - docs/index.md
+      - docs/api/README.md
+      - docs/schema/README.md
+    apps:
+      - apps/index.md
     memory:
       - memory/coding-standard.md
       - memory/runbook.md
@@ -87,6 +99,12 @@ routes:
     context:
       - context/tech-stack.md
       - context/domain.md
+    docs:
+      - docs/index.md
+      - docs/api/README.md
+      - docs/schema/README.md
+    apps:
+      - apps/index.md
     memory:
       - memory/coding-standard.md
       - memory/architecture.md
@@ -112,6 +130,10 @@ routes:
     context:
       - context/tech-stack.md
       - context/domain.md
+    docs:
+      - docs/index.md
+    apps:
+      - apps/index.md
     memory:
       - memory/runbook.md
       - memory/architecture.md

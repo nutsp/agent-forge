@@ -13,6 +13,8 @@ Agent Forge เป็น documentation-driven agent system ไม่มี runti
 | Workflows | `workflows/*.md` | Ordered process and handoff points | Use manifest before direct workflow selection |
 | Memory | `memory/*.md` | Durable rules, protocols, and project knowledge | Write only through memory policy |
 | Context | `context/*.md` | Product, stack, domain, glossary | Must be updated for target repo use |
+| Docs | `docs/` | API spec, data schema, and contracts | Load index first, then relevant spec only |
+| Apps | `apps/` | Related target repos/apps/services | Load index first, then inspect relevant app |
 
 ## Architecture Principles
 
@@ -28,6 +30,7 @@ Agent Forge เป็น documentation-driven agent system ไม่มี runti
 | --- | --- | --- | --- |
 | 2026-06-16 | Use `manifest.yaml` as routing source of truth | Agent runners need deterministic route selection | Requests route to workflows before loading full context |
 | 2026-06-16 | Require token economy, handoff, and memory-write policy on every route | Keeps agents concise and prevents memory noise | All workflows must load shared protocols first |
+| 2026-06-16 | Add `docs/` and `apps/` indexes | Agents need API/schema contracts and related repo entrypoints | Manifest loads indexes without loading every app/spec |
 
 ## Diagrams
 

@@ -19,11 +19,14 @@
 - Relevant memory files
 - `memory/token-economy.md`
 - `memory/handoff-protocol.md`
+- `docs/index.md`
+- `apps/index.md`
 
 ## Responsibilities
 
 - State the intended goal in one sentence
 - Trace changed and nearby unchanged code paths
+- Check relevant API spec, schema, and app owner when contracts change
 - Check contracts, data persistence, side effects, concurrency, security, and error behavior
 - Verify tests actually prove the claimed behavior
 - Report findings by severity with file and line references

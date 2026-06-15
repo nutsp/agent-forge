@@ -36,6 +36,8 @@ bin/agent-forge --json "deploy service to staging"
 - `memory/` ความรู้ระยะยาวของโปรเจกต์ เช่น architecture, standard, database, runbook
 - `workflows/` ขั้นตอนการทำงานตั้งแต่สร้าง feature, แก้ bug, review, จน deploy
 - `context/` บริบท product และ domain ที่ agent ต้องใช้ก่อนตัดสินใจ
+- `docs/` API spec, data schema, event/file contract, และเอกสาร source-of-truth
+- `apps/` repo หรือ service ที่เกี่ยวข้องกับ project เช่น web, api, worker, infra
 
 ## หลักการทีม
 

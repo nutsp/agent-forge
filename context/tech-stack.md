@@ -12,6 +12,8 @@ Agent Forge เป็น markdown-first agent prompt pack ยังไม่ม�
 | Runner | Ruby CLI | Ruby 2.6+ | `bin/agent-forge`, stdlib only |
 | Memory | Markdown | N/A | `memory/*.md` |
 | Context | Markdown | N/A | `context/*.md` |
+| Docs | Markdown/YAML/JSON | N/A | `docs/`, API spec and data schema |
+| Apps | External repos/apps | N/A | `apps/`, project app index and local repos |
 | Runtime | External agent runner | User-provided | This repo supplies prompts and protocols only |
 
 ## Local Commands

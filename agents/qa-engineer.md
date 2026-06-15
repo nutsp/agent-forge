@@ -19,10 +19,13 @@
 - `memory/runbook.md`
 - `memory/token-economy.md`
 - `memory/handoff-protocol.md`
+- `docs/index.md`
+- `apps/index.md`
 
 ## Responsibilities
 
 - Derive test scenarios from behavior, contracts, state, and risk
+- Use relevant API/schema/app docs to derive contract tests
 - Cover happy path, validation, error, edge case, and regression path
 - Verify API payloads, UI states, database effects, and external side effects when relevant
 - Record what was tested and what remains untested

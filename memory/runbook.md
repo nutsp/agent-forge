@@ -7,6 +7,7 @@ find . -maxdepth 2 -type f | sort
 rg "token-economy|handoff-protocol|memory-write-policy|manifest.yaml|Handoff" .
 ruby -e 'require "yaml"; YAML.load_file("manifest.yaml"); puts "manifest yaml ok"'
 bin/agent-forge --list-routes
+bin/agent-forge --json "create feature export report"
 ```
 
 ## Test Commands
@@ -23,6 +24,21 @@ ruby -e 'require "yaml"; YAML.load_file("manifest.yaml"); puts "manifest yaml ok
 
 # Runner smoke check
 bin/agent-forge --json "fix login error"
+
+# Manifest path check
+ruby - <<'RUBY'
+require 'yaml'
+manifest = YAML.load_file('manifest.yaml')
+paths = []
+paths.concat(manifest.dig('default_policy', 'required_memory') || [])
+(manifest['routes'] || {}).each_value do |route|
+  paths << route['workflow']
+  %w[agents optional_agents context docs apps memory].each { |key| paths.concat(route[key] || []) }
+end
+missing = paths.compact.uniq.reject { |p| File.exist?(p) }
+abort("missing paths:\n#{missing.join("\n")}") unless missing.empty?
+puts "manifest paths ok (#{paths.compact.uniq.size} files)"
+RUBY
 ```
 
 ## Deployment

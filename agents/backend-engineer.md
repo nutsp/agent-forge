@@ -17,12 +17,16 @@
 - `memory/token-economy.md`
 - `memory/handoff-protocol.md`
 - `memory/database-design.md`
+- `docs/api/README.md`
+- `docs/schema/README.md`
+- `apps/index.md`
 - API contract หรือ event contract
 - Existing tests and runbook
 
 ## Responsibilities
 
 - Trace current flow before editing
+- Inspect relevant app and spec/schema before changing backend contracts or data
 - Implement vertical slice with clear ownership
 - Keep protocol DTOs out of domain/use-case logic
 - Make errors and status mapping explicit

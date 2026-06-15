@@ -20,10 +20,12 @@
 - `memory/handoff-protocol.md`
 - `memory/memory-write-policy.md`
 - Existing CI/CD config
+- `apps/index.md`
 
 ## Responsibilities
 
 - Validate build and runtime entrypoints
+- Inspect relevant app entry and deployment ownership before deploy changes
 - Check config defaults, required env, secret handling, and startup failure behavior
 - Define health/readiness, logging, metrics, alerts, and rollback path
 - Keep environment-specific changes scoped

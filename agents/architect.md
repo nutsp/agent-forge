@@ -15,6 +15,8 @@
 - `context/tech-stack.md`
 - `context/domain.md`
 - `context/glossary.md`
+- `docs/index.md`
+- `apps/index.md`
 - `memory/architecture.md`
 - `memory/token-economy.md`
 - `memory/handoff-protocol.md`
@@ -26,6 +28,7 @@
 - ระบุ behavior ที่ยังไม่ชัดและต้องถามก่อน implement
 - แยก bounded context และ ownership boundary
 - ออกแบบ API, data flow, state transition, และ error semantics
+- ชี้ว่า API spec, schema, หรือ app repo ไหนเป็น source-of-truth
 - ประเมิน migration, rollback, observability, และ risk
 - ส่งต่อ implementation plan ให้ backend, frontend, devops, และ QA
 

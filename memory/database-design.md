@@ -18,6 +18,7 @@ Repo นี้ไม่มี database หรือ persistence runtime ใช�
 | --- | --- | --- | --- |
 | `memory/*.md` | Agent Forge | Durable agent/team knowledge | No secrets, no unverified behavior assumptions |
 | `context/*.md` | Agent Forge / target project owner | Project facts used for decisions | Must be updated before target-project implementation |
+| `docs/schema/*` | Target project owner | Data schema and migration source-of-truth | Load only relevant schema files |
 | `manifest.yaml` | Agent Forge | Routing config | Paths must exist and routes must stay concise |
 
 ## Migration Checklist
