@@ -1,0 +1,182 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "json"
+require "optparse"
+require "yaml"
+
+class AgentForge
+  def initialize(root)
+    @root = root
+    @manifest = YAML.load_file(path("manifest.yaml"))
+  end
+
+  def routes
+    @manifest.fetch("routes")
+  end
+
+  def list_routes
+    routes.map do |name, route|
+      {
+        name: name,
+        workflow: route.fetch("workflow"),
+        agents: route.fetch("agents"),
+        triggers: route.fetch("triggers")
+      }
+    end
+  end
+
+  def build_bundle(request, forced_route: nil)
+    route_name, route = select_route(request, forced_route)
+    fallback = route.nil?
+
+    if fallback
+      agent = @manifest.dig("fallback", "when_unclear", "agent")
+      action = @manifest.dig("fallback", "when_unclear", "action")
+      files = required_memory + [agent]
+    else
+      files = files_for(route)
+    end
+
+    {
+      request: request,
+      route: route_name,
+      fallback: fallback,
+      workflow: fallback ? nil : route.fetch("workflow"),
+      agents: fallback ? [agent] : route.fetch("agents"),
+      optional_agents: fallback ? [] : route.fetch("optional_agents", []),
+      files: files,
+      prompt: prompt_for(request, route_name, route, files, fallback, action)
+    }
+  end
+
+  private
+
+  def path(relative)
+    File.join(@root, relative)
+  end
+
+  def read(relative)
+    File.read(path(relative))
+  end
+
+  def required_memory
+    @manifest.dig("default_policy", "required_memory") || []
+  end
+
+  def files_for(route)
+    (required_memory +
+      [route.fetch("workflow")] +
+      route.fetch("context", []) +
+      route.fetch("memory", []) +
+      route.fetch("agents", [])).compact.uniq
+  end
+
+  def select_route(request, forced_route)
+    if forced_route
+      route = routes[forced_route]
+      abort("Unknown route: #{forced_route}") unless route
+
+      return [forced_route, route]
+    end
+
+    text = request.downcase
+    ranked = routes.map do |name, route|
+      score = route.fetch("triggers").sum { |trigger| text.include?(trigger.downcase) ? trigger.length : 0 }
+      [score, name, route]
+    end
+
+    score, name, route = ranked.max_by { |candidate| [candidate[0], candidate[1]] }
+    score.positive? ? [name, route] : ["fallback", nil]
+  end
+
+  def prompt_for(request, route_name, route, files, fallback, fallback_action)
+    loaded = files.map do |relative|
+      <<~SECTION
+        --- #{relative} ---
+        #{read(relative).strip}
+      SECTION
+    end.join("\n")
+
+    route_summary = if fallback
+      "Fallback action: #{fallback_action}"
+    else
+      <<~SUMMARY.strip
+        Workflow: #{route.fetch("workflow")}
+        Agents: #{route.fetch("agents").join(", ")}
+        Optional agents: #{route.fetch("optional_agents", []).join(", ")}
+      SUMMARY
+    end
+
+    <<~PROMPT
+      You are running Agent Forge.
+
+      User request:
+      #{request}
+
+      Selected route: #{route_name}
+      #{route_summary}
+
+      Operating rules:
+      - Follow token economy.
+      - Use only loaded context unless the task requires inspecting the target repository.
+      - Ask before behavior, data/state, security, money/time, or production operation decisions are unclear.
+      - Use the Handoff packet when passing work between agents.
+      - Write durable memory only according to the memory write policy.
+
+      Loaded files:
+      #{loaded}
+    PROMPT
+  end
+end
+
+options = {
+  format: "text",
+  route: nil,
+  list_routes: false,
+  prompt_only: false
+}
+
+parser = OptionParser.new do |opts|
+  opts.banner = "Usage: bin/agent-forge [options] REQUEST"
+  opts.on("--route ROUTE", "Force a route from manifest.yaml") { |value| options[:route] = value }
+  opts.on("--list-routes", "List available routes") { options[:list_routes] = true }
+  opts.on("--json", "Print JSON bundle") { options[:format] = "json" }
+  opts.on("--prompt-only", "Print only the generated prompt") { options[:prompt_only] = true }
+  opts.on("-h", "--help", "Show help") do
+    puts opts
+    exit 0
+  end
+end
+
+parser.parse!
+
+root = File.expand_path("..", __dir__)
+forge = AgentForge.new(root)
+
+if options[:list_routes]
+  puts JSON.pretty_generate(forge.list_routes)
+  exit 0
+end
+
+request = ARGV.join(" ").strip
+if request.empty?
+  warn parser
+  exit 1
+end
+
+bundle = forge.build_bundle(request, forced_route: options[:route])
+
+if options[:prompt_only]
+  puts bundle.fetch(:prompt)
+elsif options[:format] == "json"
+  puts JSON.pretty_generate(bundle)
+else
+  puts "Route: #{bundle.fetch(:route)}"
+  puts "Workflow: #{bundle[:workflow] || "-"}"
+  puts "Agents: #{bundle.fetch(:agents).join(", ")}"
+  puts "Files:"
+  bundle.fetch(:files).each { |file| puts "- #{file}" }
+  puts
+  puts bundle.fetch(:prompt)
+end

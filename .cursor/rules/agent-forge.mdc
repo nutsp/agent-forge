@@ -1,0 +1,13 @@
+---
+alwaysApply: true
+---
+
+Use Agent Forge from:
+/Users/sutad.p/workspaces/Personals/agent-forge
+
+Before software engineering work:
+1. Read manifest.yaml.
+2. Route the user request to the matching workflow.
+3. Load memory/token-economy.md, memory/handoff-protocol.md, memory/memory-write-policy.md.
+4. Load only route-specific agents, context, memory, and workflow.
+5. Keep output concise, evidence-backed, and ask before unclear behavior/data/security/production decisions.

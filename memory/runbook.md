@@ -6,6 +6,7 @@
 find . -maxdepth 2 -type f | sort
 rg "token-economy|handoff-protocol|memory-write-policy|manifest.yaml|Handoff" .
 ruby -e 'require "yaml"; YAML.load_file("manifest.yaml"); puts "manifest yaml ok"'
+bin/agent-forge --list-routes
 ```
 
 ## Test Commands
@@ -19,6 +20,9 @@ rg "token-economy|handoff-protocol|memory-write-policy|manifest.yaml|Handoff" .
 
 # YAML syntax check
 ruby -e 'require "yaml"; YAML.load_file("manifest.yaml"); puts "manifest yaml ok"'
+
+# Runner smoke check
+bin/agent-forge --json "fix login error"
 ```
 
 ## Deployment

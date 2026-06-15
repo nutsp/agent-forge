@@ -9,6 +9,7 @@ Agent Forge เป็น markdown-first agent prompt pack ยังไม่ม�
 | Agent definition | Markdown | N/A | `agents/*.md` |
 | Workflow definition | Markdown | N/A | `workflows/*.md` |
 | Routing | YAML | N/A | `manifest.yaml` |
+| Runner | Ruby CLI | Ruby 2.6+ | `bin/agent-forge`, stdlib only |
 | Memory | Markdown | N/A | `memory/*.md` |
 | Context | Markdown | N/A | `context/*.md` |
 | Runtime | External agent runner | User-provided | This repo supplies prompts and protocols only |
@@ -24,6 +25,9 @@ rg "token-economy|Handoff|Memory" .
 
 # Validate YAML syntax if yq is installed
 yq '.' manifest.yaml
+
+# Generate route bundle
+bin/agent-forge --json "fix login error"
 ```
 
 ## Constraints
@@ -31,4 +35,4 @@ yq '.' manifest.yaml
 - Keep instructions concise and token-efficient
 - Do not store secrets in context or memory
 - Treat this repo as reusable guidance; target-project facts must be added before real implementation
-- Runtime behavior depends on the external agent runner that consumes these files
+- `bin/agent-forge` only builds prompt bundles; LLM/API execution is handled by the caller
